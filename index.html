@@ -1,170 +1,309 @@
-﻿<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ta">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resplendent Ceylon - Smart AI Tourism</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://tailwindcss.com"></script>
+    <title>Everest Cake House | சுவையான கேக்குகள்</title>
+    <!-- கூகுள் ஃபான்ட்ஸ் (Google Fonts) -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    
     <style>
-        .tab-content { display: none; }
-        .tab-content.active { display: block; }
-    </style>
-</head>
-<body class="bg-slate-50 font-sans text-gray-800">
-
-    <!-- Header Banner -->
-    <header class="bg-emerald-700 text-white p-6 shadow-md text-center">
-        <h1 class="text-3xl font-extrabold tracking-wide">🌴 RESPLENDENT CEYLON</h1>
-        <p class="text-emerald-100 text-sm mt-1">Smart AI Tourism & Authentic Local Experiences Portal</p>
-    </header>
-
-    <!-- Navigation Tabs -->
-    <div class="flex justify-center border-b bg-white shadow-sm sticky top-0 z-50">
-        <button onclick="switchTab('planner')" id="btn-planner" class="tab-btn px-6 py-4 font-semibold text-sm border-b-2 border-emerald-600 text-emerald-600">
-            ✨ AI Trip Planner
-        </button>
-        <button onclick="switchTab('gems')" id="btn-gems" class="tab-btn px-6 py-4 font-semibold text-sm text-gray-500 hover:text-emerald-600">
-            📍 Hidden Gems Tracker
-        </button>
-        <button onclick="switchTab('guides')" id="btn-guides" class="tab-btn px-6 py-4 font-semibold text-sm text-gray-500 hover:text-emerald-600">
-            🎒 Local Guides & Stays
-        </button>
-    </div>
-
-    <!-- Main Content Area -->
-    <main class="max-w-5xl mx-auto p-6">
-
-        <!-- TAB 1: AI TRIP PLANNER -->
-        <div id="planner" class="tab-content active bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-            <h2 class="text-2xl font-bold text-gray-800 mb-4">உங்களின் இலங்கை பயணத் திட்டத்தை உருவாக்குங்கள்</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">பயண நாட்கள் (Total Days)</label>
-                    <input type="number" id="input-days" min="1" max="14" value="3" class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">பட்ஜெட் நிலை (Budget Level)</label>
-                    <select id="select-budget" class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                        <option value="backpacker">Backpacker (குறைந்த செலவு)</option>
-                        <option value="mid-range" selected>Mid-Range (நடுத்தரம்)</option>
-                        <option value="luxury">Luxury (பிரீமியம்)</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">விருப்பம் (Main Interest)</label>
-                    <select id="select-interest" class="w-full border p-2 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none">
-                        <option value="Nature">இயற்கை மற்றும் நீர்வீழ்ச்சிகள்</option>
-                        <option value="Culture">பாரம்பரியம் மற்றும் கலாச்சாரம்</option>
-                        <option value="Beaches">கடற்கரை மற்றும் பொழுதுபோக்கு</option>
-                    </select>
-                </div>
-            </div>
-
-            <button onclick="generateAILocalPlan()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition shadow-md">
-                🤖 Generate Local Itinerary
-            </button>
-
-            <!-- Loading State -->
-            <div id="loading-spinner" class="hidden text-center py-6 text-emerald-700 font-semibold">
-                🎒 உங்கள் கனவு பயணத்திட்டத்தை AI வடிவமைக்கிறது...
-            </div>
-
-            <!-- Result -->
-            <div id="ai-result-box" class="hidden mt-6 p-5 bg-emerald-50/70 rounded-xl border border-emerald-200">
-                <h3 class="font-bold text-emerald-800 mb-3 text-lg">🗓️ உங்களது பிரத்தியேக பயணத்திட்டம்:</h3>
-                <div id="ai-plan-output" class="whitespace-pre-wrap text-gray-700 leading-relaxed text-sm"></div>
-            </div>
-        </div>
-
-        <!-- TAB 2: HIDDEN GEMS TRACKER -->
-        <div id="gems" class="tab-content">
-            <h2 class="text-2xl font-bold text-gray-800 mb-4">வரைபடத்தில் இல்லாத இலங்கையின் அதிசய இடங்கள்</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="gems-container">
-                <!-- JavaScript மூலம் தரவுகள் இங்கே வரும் -->
-            </div>
-        </div>
-
-        <!-- TAB 3: LOCAL GUIDES DIRECTORY -->
-        <div id="guides" class="tab-content">
-            <h2 class="text-2xl font-bold text-gray-800 mb-4">உள்ளூர் கிராமிய வழிகாட்டிகள் மற்றும் தங்குமிடங்கள்</h2>
-            <div id="booking-alert" class="hidden bg-green-100 text-green-800 p-4 rounded-lg mb-4 font-semibold text-center shadow-sm"></div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="guides-container">
-                <!-- JavaScript மூலம் தரவுகள் இங்கே வரும் -->
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="text-center py-6 text-gray-400 text-xs mt-10 border-t">
-        &copy; 2026 Resplendent Ceylon. Powered by Tailwind CSS & Local AI Engine.
-    </footer>
-
-    <!-- JavaScript logic for Dashboard, Mock Data & AI Simulation -->
-    <script>
-        // Mock Databases
-        const hiddenGems = [
-            { id: 1, name: "Pidurangala Rock", location: "Sigiriya", type: "Nature", desc: "சீகிரியா குன்றின் மிக அழகான சூரிய உதயக் காட்சியைக் காண சிறந்த இடம்.", imgColor: "from-amber-400 to-orange-500" },
-            { id: 2, name: "Gerandi Ella Waterfall", location: "Kalugala", type: "Adventure", desc: "அதிகம் அறியப்படாத, அடர்ந்த காடுகளுக்குள் மறைந்திருக்கும் பிரம்மாண்ட நீர்வீழ்ச்சி.", imgColor: "from-teal-400 to-emerald-600" },
-            { id: 3, name: "Casuarina Beach", location: "Karainagar, Jaffna", type: "Beach", desc: "ஆழமில்லாத, அமைதியான அலைகள் கொண்ட யாழ்ப்பாணத்தின் அழகான கடற்கரை.", imgColor: "from-blue-400 to-indigo-500" },
-            { id: 4, name: "Mandaram Nuwara", location: "Nuwara Eliya", type: "Nature", desc: "மூடுபனியால் சூழப்பட்ட, மலைகளுக்கு நடுவே உள்ள ஒரு குட்டி அழகான கிராமம்.", imgColor: "from-cyan-400 to-blue-600" }
-        ];
-
-        const localGuides = [
-            { id: 1, name: "பிரதீப் பெரேரா", region: "Ella / Central Highlands", language: "ஆங்கிலம், சிங்களம்", price: "රු 5,000 / நாள்", rating: "⭐ 4.9" },
-            { id: 2, name: "அப்துல் ரஹ்மான்", region: "Trincomalee / Jaffna", language: "தமிழ், ஆங்கிலம்", price: "රු 4,500 / நாள்", rating: "⭐ 4.8" },
-            { id: 3, name: "சுரேஷ் குமார்", region: "Kandy / Matale", language: "தமிழ், சிங்களம், ஆங்கிலம்", price: "රු 5,000 / நாள்", rating: "⭐ 4.7" }
-        ];
-
-        // Tab Switcher Logic
-        function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => {
-                el.classList.remove('border-b-2', 'border-emerald-600', 'text-emerald-600');
-                el.classList.add('text-gray-500');
-            });
-
-            document.getElementById(tabId).classList.add('active');
-            document.getElementById('btn-' + tabId).classList.add('border-b-2', 'border-emerald-600', 'text-emerald-600');
-            document.getElementById('btn-' + tabId).classList.remove('text-gray-500');
+        /* --- 1. CSS வடிவமைப்பு (Styling) --- */
+        :root {
+            --primary-color: #ff6b81; /* மென்மையான இளஞ்சிவப்பு */
+            --secondary-color: #f7d794; /* க்ரீம் மஞ்சள் */
+            --dark-color: #2c3e50;
+            --light-bg: #fff5f5;
         }
 
-        // Render Hidden Gems
-        const gemsContainer = document.getElementById('gems-container');
-        hiddenGems.forEach(gem => {
-            gemsContainer.innerHTML += `
-                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition duration-300">
-                    <div class="h-32 bg-gradient-to-br ${gem.imgColor} flex items-center justify-center text-white font-bold text-xl opacity-90">${gem.name}</div>
-                    <div class="p-4">
-                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full font-bold mb-2">${gem.type}</span>
-                        <h3 class="font-bold text-lg text-gray-900">${gem.name}</h3>
-                        <p class="text-gray-500 text-xs mb-2">📍 ${gem.location}</p>
-                        <p class="text-gray-600 text-sm">${gem.desc}</p>
-                    </div>
-                </div>
-            `;
-        });
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
 
-        // Render Local Guides
-        const guidesContainer = document.getElementById('guides-container');
-        localGuides.forEach(guide => {
-            guidesContainer.innerHTML += `
-                <div class="bg-white p-5 rounded-xl shadow-sm border border-gray-200 flex justify-between items-center hover:border-emerald-500 transition">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <h3 class="font-bold text-lg text-gray-800">${guide.name}</h3>
-                            <span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-medium">${guide.rating}</span>
-                        </div>
-                        <p class="text-sm text-gray-600 mt-1">🗺️ பகுதி: <span class="font-medium">${guide.region}</span></p>
-                        <p class="text-xs text-gray-500">🗣️ மொழிகள்: ${guide.language}</p>
-                        <p class="text-emerald-700 font-bold text-sm mt-2">கட்டணம்: ${guide.price}</p>
-                    </div>
-                    <button onclick="bookGuide('${guide.name}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition shadow">
-                        Book Directly
-                    </button>
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            scroll-behavior: smooth;
+        }
+
+        /* ஹெடர் (Header) */
+        header {
+            background-color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark-color);
+            margin-left: 20px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover, .cart-icon span {
+            color: var(--primary-color);
+        }
+
+        /* ஹிரோ செக்ஷன் (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://unsplash.com') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #ff4757;
+            transform: scale(1.05);
+        }
+
+        /* மெனு (Menu Grid) */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .price {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        /* ஆர்டர் படிவம் (Order Form) */
+        .order-section {
+            background-color: white;
+            padding: 50px 20px;
+            border-radius: 20px;
+            max-width: 600px;
+            margin: 50px auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* புட்டர் (Footer) */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ஹெடர் பகுதி -->
+    <header>
+        <div class="logo">🍰 Everest Cake House</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">Order Now</a>
+        </nav>
+        <div class="cart-icon">🛒 கூடை: <span id="cart-count">0</span></div>
+    </header>
+
+    <!-- முகப்புப் பகுதி (Hero) -->
+    <section class="hero" id="home">
+        <h1>சுவையான நினைவுகளைக் கொண்டாடுங்கள்!</h1>
+        <p style="margin-bottom: 20px; font-size: 18px;">உயர்தரமான மற்றும் புத்தம் புதிய கேக்குகள் உங்களுக்காக.</p>
+        <a href="#menu" class="btn">மெனுவைப் பார்க்க</a>
+    </section>
+
+    <!-- மெனு பகுதி -->
+    <section class="container" id="menu">
+        <h2 class="section-title">எங்கள் சிறப்பு கேக்குகள்</h2>
+        <div class="grid">
+            <!-- கேக் 1 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Chocolate Cake">
+                <div class="card-info">
+                    <h3>சாக்லேட் ட்ரஃபிள் கேக்</h3>
+                    <div class="price">₹600 / கிலோ</div>
+                    <button class="btn" onclick="addToCart('சாக்லேட் ட்ரஃபிள்')">ஆர்டர் செய்</button>
                 </div>
-            `;
-        }); 
+            </div>
+            <!-- கேக் 2 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Strawberry Cake">
+                <div class="card-info">
+                    <h3>ஸ்ட்ராபெரி க்ரீம் கேக்</h3>
+                    <div class="price">₹650 / கிலோ</div>
+                    <button class="btn" onclick="addToCart('ஸ்ட்ராபெரி க்ரீம்')">ஆர்டர் செய்</button>
+                </div>
+            </div>
+            <!-- கேக் 3 -->
+            <div class="card">
+                <img src="https://unsplash.com" alt="Black Forest">
+                <div class="card-info">
+                    <h3>பிளாக் ஃபாரஸ்ட் கேக்</h3>
+                    <div class="price">₹550 / கிலோ</div>
+                    <button class="btn" onclick="addToCart('பிளாக் ஃபாரஸ்ட்')">ஆர்டர் செய்</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ஆர்டர் படிவப் பகுதி -->
+    <section class="container" id="order">
+        <div class="order-section">
+            <h2 class="section-title" style="font-size: 26px; margin-bottom: 30px;">உங்கள் ஆர்டரை பதிவு செய்ய</h2>
+            <form id="cakeOrderForm" onsubmit="handleOrder(event)">
+                <div class="form-group">
+                    <label for="username">உங்கள் பெயர்:</label>
+                    <input type="text" id="username" required placeholder="பெயரை உள்ளிடவும்">
+                </div>
+                <div class="form-group">
+                    <label for="phone">தொலைபேசி எண்:</label>
+                    <input type="tel" id="phone" required placeholder="எண்ணை உள்ளிடவும்">
+                </div>
+                <div class="form-group">
+                    <label for="cakeType">கேக் வகை:</label>
+                    <select id="cakeType">
+                        <option value="சாக்லேட் ட்ரஃபிள்">சாக்லேட் ட்ரஃபிள் கேக்</option>
+                        <option value="ஸ்ட்ராபெரி க்ரீம்">ஸ்ட்ராபெரி க்ரீம் கேக்</option>
+                        <option value="பிளாக் ஃபாரஸ்ட்">பிளாக் ஃபாரஸ்ட் கேக்</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="weight">அளவு (எடை):</label>
+                    <select id="weight">
+                        <option value="0.5 Kg">0.5 கிலோ</option>
+                        <option value="1 Kg">1 கிலோ</option>
+                        <option value="2 Kg">2 கிலோ</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; border-radius: 8px;">ஆர்டரை உறுதிசெய் (Submit)</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- புட்டர் பகுதி -->
+    <footer>
+        <p>© 2026 Everest Cake House. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.</p>
+    </footer>
+
+    <!-- --- 2. JavaScript செயல்பாடு --- -->
+    <script>
+        let count = 0;
+
+        // கூடையில் எண்ணிக்கை கூடும் செயல்பாடு
